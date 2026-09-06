@@ -8,15 +8,15 @@
 | component.products    | Product[] *Collection | @see views/pages/product.twig                                                |
 | position              | int                   | Sorting number start from zero                                               |
 #}
-<section component-id="{{ componentId }}" data-testid="store-home-slider-products-header" class="s-block s-block--slider-with-bg s-block--full-bg">
+<section class="s-block s-block--slider-with-bg s-block--full-bg">
     <div class="slider-bg" style="background-image: url('{{ component.background }}');">
         <div class="container pt-8 sm:pt-20 relative">
             <div>
                 <h3 class="text-lg font-bold leading-12">
-                    {{ component.title }}
+                    {{ (component.title is iterable ? component.title[user.language.code]|default(component.title|first) : component.title) }}
                 </h3>
                 <p class="text-sm mb-8 line-clamp-2 max-w-lg">
-                    {{ component.description }}
+                    {{ (component.description is iterable ? component.description[user.language.code]|default(component.description|first) : component.description) }}
                 </p>
             </div>
         </div>
@@ -25,7 +25,6 @@
     {% set display_all = component.display_all_url  %}
     <div class="container -mt-62 relative overflow-hidden">
         <salla-products-slider
-            data-testid="store-home-slider-header-products"
             {% if component.products|length %}
               source="selected" 
               source-value="[{{ component.products|map((product) => product.id)|join(',') }}]" 

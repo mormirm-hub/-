@@ -16,7 +16,6 @@
 | product.weight                         | ?string                     |                                                                        |
 | product.calories                       | ?float                      |                                                                        |
 | product.sku                            | ?string                     |                                                                        |
-| product.barcode                        | ?string                     |                                                                        |
 | product.rating                         | ?Rating                     |                                                                        |
 | product.rating.count                   | int                         |                                                                        |
 | product.rating.stars                   | int                         |                                                                        |
@@ -40,7 +39,6 @@
 | product.images[].url                   | string                      |                                                                        |
 | product.images[].alt                   | ?string                     |                                                                        |
 | product.images[].video_url             | ?string                     |                                                                        |
-| product.images[].video_type            | ?string                     | 'video' 'youtube'                                                      |
 | product.images[].type                  | string                      | `image` `video`                                                        |
 | product.brand                          | ?object                     |                                                                        |
 | product.brand.id                       | int                         |                                                                        |
@@ -106,10 +104,8 @@
             <div class="sidebar md:sticky top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 mb-5 md:mb-0 overflow-hidden shrink-0">
                 {% set has_many_images = product.images|length > 1 %}
                 <salla-slider
-                        data-testid="store-product-image-slider"
                         id="details-slider-{{ product.id }}"
                         class="details-slider rounded-md image-slider"
-                        data-images='{{ product.images|json_encode }}'
                         type="thumbs"
                         loop="false"
                         auto-height
@@ -153,9 +149,9 @@
                                    data-slid-index="{{ loop.index-1 }}"{% if image.video_url %} data-video-src="{{ image.video_url }}"{% endif %}
                                    data-caption="{{ image.alt }}"
                                    data-infinite="false"
-                                   data-type="{{ image.video_type ?? 'image' }}"
+                                   data-type="{{ image.video_url?'youtube':'image' }}"
                                    href="{{ (image.video_url is iterable ? image.video_url|first : image.video_url)|default(image.url) }}"
-                                   aria-label="{{ product.name }}"
+                                   aria-label="{{ (product.name is iterable ? product.name[user.language.code]|default(product.name|first) : product.name) }}"
                                    class="swiper-slide magnify-wrapper homeslider__slide {{ image.video_url?'video-entry':'' }}">
                                     {% if loop.first %}
                                         <img id="{{image.id}}" fetchpriority="high" loading="eager" src="{{ image.url }}"
@@ -173,7 +169,7 @@
                     </div>
 
                     {% if has_many_images %}
-                        <div data-testid="store-product-thumbnails" slot="thumbs">
+                        <div slot="thumbs">
                             {% for image in product.images %}
                                 <div class="slide--one-fourth {{ image.video_url?'video-entry':'' }} {{ image.three_d_image_url?'model-entry':'' }}" data-caption="{{ image.alt }}">
                                     {% if loop.index < 5 %}
@@ -201,25 +197,25 @@
 
                 {% if product.brand.name %}
                     <div class="product-brand mb-5 w-12">
-                        <a class="brand-logo" href="{{ product.brand.url }}" title="{{ product.brand.name }}">
+                        <a class="brand-logo" href="{{ product.brand.url }}" title="{{ (product.brand.name is iterable ? product.brand.name[user.language.code]|default(product.brand.name|first) : product.brand.name) }}">
                             <img width="100%" height="100%" class="max-h-full object-contain"
                                  src="{{ product.brand.logo }}"
-                                 title="{{ product.brand.name }}"
-                                 alt="{{ product.brand.name }}">
+                                 title="{{ (product.brand.name is iterable ? product.brand.name[user.language.code]|default(product.brand.name|first) : product.brand.name) }}"
+                                 alt="{{ (product.brand.name is iterable ? product.brand.name[user.language.code]|default(product.brand.name|first) : product.brand.name) }}">
                         </a>
                     </div>
                 {% endif %}
 
-                <h1 data-testid="store-product-title" class="text-xl md:text-2xl leading-10 font-bold mb-6 text-gray-800">{{ product.name }}</h1>
+                <h1 class="text-xl md:text-2xl leading-10 font-bold mb-6 text-gray-800">{{ (product.name is iterable ? product.name[user.language.code]|default(product.name|first) : product.name) }}</h1>
 
                 {% if product.subtitle %}
                     <h2 class="product-entry__sub-title text-sm text-gray-500 leading-6 mb-2.5">
-                        {{ product.subtitle }}
+                        {{ (product.subtitle is iterable ? product.subtitle[user.language.code]|default(product.subtitle|first) : product.subtitle) }}
                     </h2>
                 {% endif %}
 
                 {% if product.rating %}
-                    <salla-rating-stars data-testid="store-product-rating" value="{{ product.rating.stars }}"
+                    <salla-rating-stars value="{{ product.rating.stars }}"
                                         reviews="{{ product.rating.count }}"></salla-rating-stars>
                 {% endif %}
 
@@ -227,7 +223,7 @@
                     <small class="color-grey">{{ trans('pages.products.tax_included') }}</small>
                 {% endif %}
                 {# Price #}
-                <div data-testid="store-product-price" class="flex whitespace-nowrap gap-4 items-center">
+                <div class="flex whitespace-nowrap gap-4 items-center">
                   <div class="{{ product.is_on_sale ? '' : 'hidden' }} space-x-2 rtl:space-x-reverse whitespace-nowrap">
                       <p class="text-red-800 font-bold text-xl inline-block">{{product.sale_price|money}}</p>
                       <span class="text-gray-500 line-through">{{product.regular_price|money}}</span>
@@ -240,7 +236,7 @@
                   </div>
                 </div>
 
-                <div data-testid="store-product-description" class="product__description p-2 px-5 sm:p-1 leading-7 mb-3">
+                <div class="product__description p-2 px-5 sm:p-1 leading-7 mb-3">
                     {% set product_desc = product.description|replace({"&nbsp;":"\n"}) %}
                     {% if product.has_read_more %}
                         <article class="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 py-4"
@@ -263,17 +259,16 @@
                     <div class="mb-3">
                         {% for tag in product.tags %}
                             <a href="{{ tag.url }}"
-                               class="rtl:ml-2 ltr:mr-2 inline-flex  text-gray-500 hover:text-primary underline text-sm mb-1">{{ tag.name }}
+                               class="rtl:ml-2 ltr:mr-2 inline-flex  text-gray-500 hover:text-primary underline text-sm mb-1">{{ (tag.name is iterable ? tag.name[user.language.code]|default(tag.name|first) : tag.name) }}
                                 ,</a>
                         {% endfor %}
                     </div>
                 {% endif %}
 
                 <div class="flex rtl:space-x-reverse space-x-3">
-                    <salla-social-share data-testid="store-product-social-share" class="inline-flex mb-5" aria-label="social share"></salla-social-share>
+                    <salla-social-share class="inline-flex mb-5" aria-label="social share"></salla-social-share>
 
                     <salla-button
-                            data-testid="store-product-wishlist-btn"
                             class="btn--wishlist animated hidden sm:inline-flex"
                             data-id="{{ product.id }}"
                             onclick="salla.wishlist.toggle('{{ product.id }}')"
@@ -311,21 +306,12 @@
                         <div class="text-unicode product-sku">{{ product.sku }}</div>
                     </div>
                 {% endif %}
-                {% if product.barcode %}
-                    <div class="mb-4 flex justify-between sm:grid sm:grid-cols-3 bg-white rounded-md px-4 py-2">
-                        <div class="flex items-center">
-                            <i class="sicon-barcode mx-1"></i>
-                            {{ trans('pages.products.barcode') }}
-                        </div>
-                        <div class="text-unicode product-barcode">{{ product.barcode }}</div>
-                    </div>
-                {% endif %}
                 {% hook 'product:single.description' %}
 
                 {# Installment Methods #}
-                <salla-installment data-testid="store-product-installment" price="{{ product.price }}"></salla-installment>
+                <salla-installment price="{{ product.price }}"></salla-installment>
                 {% if product.has_metadata %}
-                <salla-metadata data-testid="store-product-metadata"></salla-metadata>
+                <salla-metadata></salla-metadata>
                 {% endif %}
 
                 {% if product.show_availability %}
@@ -356,7 +342,7 @@
               {% endif %}
               {# End Digital Files Settings #}
 
-                <form data-testid="store-product-form" class="form product-form" enctype="multipart/form-data" method="post"
+                <form class="form product-form" enctype="multipart/form-data" method="post"
                       onsubmit="return salla.form.onSubmit('cart.addItem', event)" >
                     <input type="hidden" name="id" value="{{ product.id }}">
 
@@ -388,13 +374,13 @@
                               </div>
                             </div>
 
-                            <div data-testid="store-product-out-of-stock" class="out-of-stock min-h-7 leading-7 hidden text-base text-red-600 !opacity-50 font-bold">{{ trans('pages.products.out_of_stock')}}</div>
+                            <div class="out-of-stock min-h-7 leading-7 hidden text-base text-red-600 !opacity-50 font-bold">{{ trans('pages.products.out_of_stock')}}</div>
                         </div>
                     </section>
                     {# Pre-order Campaign #}
                     {% if product.has_preorder_campaign %}
                         <section class="mt-5 p-5">
-                            <salla-count-down data-testid="store-product-preorder-countdown" pre-order='{{ product.preorder|json_encode}}' boxed labeled></salla-count-down>
+                            <salla-count-down pre-order='{{ product.preorder|json_encode}}' boxed labeled></salla-count-down>
                         </section>
                     {% endif %}
 
@@ -407,13 +393,12 @@
                                 <label class="form-label font-bold">
                                     {{ trans('pages.products.quantity') }}
                                 </label>
-                                <salla-quantity-input data-testid="store-product-quantity" max="{{ product.max_quantity }}" value="1" name="quantity" aria-label="Quantity"
+                                <salla-quantity-input max="{{ product.max_quantity }}" value="1" name="quantity" aria-label="Quantity"
                                   class="border-gray-200 flex justify-end"></salla-quantity-input>
                             </div>
                         {% endif %}
                         {# Add to cart #}
                         <salla-add-product-button
-                                data-testid="store-product-add-to-cart"
                                 {{product.can_quick_buy ? 'quick-buy' : ''}}
                                 {{theme.settings.get('sticky_add_to_cart') ? ' support-sticky-bar' : ''}}
                                 {{product.is_require_shipping ? 'required-shipping' : ''}}
@@ -438,15 +423,15 @@
                         </salla-add-product-button>
                     </section>
                     {% if product.is_giftable %}
-                        <salla-gifting data-testid="store-product-gifting" class="mt-5" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
+                        <salla-gifting class="mt-5" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
                     {% endif %}
                 </form>
 
                 {% hook 'product:single.description.end' %}
-                <salla-quick-order data-testid="store-product-quick-order" class="mt-5 md:-mb-2 block"></salla-quick-order>
+                <salla-quick-order class="mt-5 md:-mb-2 block"></salla-quick-order>
             </div>
         </div>
-        <salla-offer data-testid="store-product-offer"></salla-offer>
+        <salla-offer></salla-offer>
     </div>
 
     {#
@@ -458,7 +443,7 @@
 
     {# Comments Area #}
     {% if store.settings.rating.show_on_product %}
-        <salla-comments data-testid="store-product-comments" item-id="{{product.id}}" type="product"></salla-comments>
+        <salla-comments item-id="{{product.id}}" type="product"></salla-comments>
     {% endif %}
 
     {#
@@ -470,7 +455,7 @@
 
     {# Similar Products Area #}
     <div class="container mb-5 sm:mb-8">
-        <salla-products-slider data-testid="store-product-related" source="related" source-value="{{product.id}}" block-title="{{trans('pages.products.similar_products')}}" display-all-url></salla-products-slider>
+        <salla-products-slider source="related" source-value="{{product.id}}" block-title="{{trans('pages.products.similar_products')}}" display-all-url></salla-products-slider>
     </div>
     
     {#

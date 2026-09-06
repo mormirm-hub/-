@@ -13,12 +13,12 @@
 | items[].id                    | string    | Section id                                                          |
 | position                      | int       | Sorting number starts from zero                                     |
 #}
-<section component-id="{{ componentId }}" data-testid="store-home-featured-products-grid" class="s-block s-block--features-products {% if items | length > 1 %}two-cols{% endif %} container">
+<section class="s-block s-block--features-products {% if items | length > 1 %}two-cols{% endif %} container">
     <div class="inner">
         {% for section in items %}
             <div>
                 <div class="s-block__title">
-                  <h2>{{ section.title }}</h2>
+                  <h2>{{ (section.title is iterable ? section.title[user.language.code]|default(section.title|first) : section.title) }}</h2>
                   {# <p>عنوان فرعي توصيفي صغير</p> #}
                 </div> 
                 <div class="flex-1 grid lg:grid-cols-2 gap-4 sm:gap-8">

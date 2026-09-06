@@ -20,8 +20,12 @@
         </svg>
     </div>
     <div class="container mb-20">
-        <nav class="breadcrumbs thankyou-breadcrumbs w-full py-5">
-            <salla-breadcrumb></salla-breadcrumb>
+        <nav class="w-full py-5">
+            <ol class="list-reset flex items-center text-sm text-primary-reverse">
+                <li><a href="{{ link('/') }}" class="fix-align text-primary-reverse">{{ trans('common.titles.home') }}</a></li>
+                <li><i class="sicon-keyboard_arrow_left mx-2"></i></li>
+                <li><span class="fix-align">{{ thank_you_title }}</span></li>
+            </ol>
         </nav>
         <div class="bg-white p-4 md:p-8 rounded-md mb-6 md:mb-8">
             <div class="flex flex-col items-center pt-16 pb-10">
@@ -29,15 +33,15 @@
                   <img src="{{ 'images/delivery-bro.svg' | asset }}" alt="{{ thank_you_title }}"
                      class="thanks-item opacity-0 w-40 mb-8">
                 </div>
-                <h1 data-testid="store-thankyou-title" class="font-bold text-lg mb-2.5 thanks-item opacity-0">{{ thank_you_title }}</h1>
+                <h1 class="font-bold text-lg mb-2.5 thanks-item opacity-0">{{ thank_you_title }}</h1>
                 <p class="thanks-item opacity-0 text-gray-500 max-w-xs text-center text-sm leading-6 mb-6">
                     {{ trans('pages.thank_you.order_id') }}
-                    <salla-button data-testid="store-thankyou-order-id" class="relative" onclick="app.copyToClipboard(event)" color="dark" shape="link" data-content="{{ order.reference_id }}">
+                    <salla-button class="relative" onclick="app.copyToClipboard(event)" color="dark" shape="link" data-content="{{ order.reference_id }}">
                         <span>#{{ order.reference_id }}</span>
                         <i class="copy-icon sicon-swap-stroke pointer-events-none rtl:mr-1 ltr:ml-1"></i>
                     </salla-button>
                 </p>
-                <salla-button data-testid="store-thankyou-order-details-btn" onclick="salla.order.show({order_id:'{{ order.id }}', url:'{{ order.url }}'})">
+                <salla-button onclick="salla.order.show({order_id:'{{ order.id }}', url:'{{ order.url }}'})">
                   <i class="sicon-newspaper rtl:ml-1 ltr:mr-1"></i>
                   {{ trans('pages.thank_you.order_details') }}
                 </salla-button>
@@ -59,14 +63,10 @@
 
             {% hook 'thank-you:items.end' %}
         </div>
-
-        {# Split shipment tracking — self-hides for single-shipment orders #}
-        <salla-order-shipments class="block mb-6 md:mb-8 empty:hidden"></salla-order-shipments>
-
-        <salla-next-order-coupon data-testid="store-thankyou-coupon"></salla-next-order-coupon>
+        <salla-next-order-coupon></salla-next-order-coupon>
 
         {% if order.is_pickable %}
-            <salla-order-branch data-testid="store-thankyou-branch"></salla-order-branch>
+            <salla-order-branch></salla-order-branch>
         {% endif %}
 
         <div class="lg:flex rtl:space-x-reverse lg:space-x-8">
@@ -86,8 +86,8 @@
                     <p class="text-sm mb-2.5">{{ trans('pages.thank_you.resend_email') }}</p>
                     <form onsubmit="return salla.form.onSubmit('order.sendInvoice', event)">
                         <div class="flex max-w-3xl w-full">
-                            <input data-testid="store-thankyou-email-input" type="email" class="form-input rtl:rounded-l-none ltr:rounded-r-none rtl:border-l-0 ltr:border-r-0 !w-[160px] sm:!w-[220px]" placeholder="your@email.com" required name="email">
-                            <salla-button data-testid="store-thankyou-email-submit" type="submit" loader-position="center" class="rtl:rounded-r-none ltr:rounded-l-none lg:w-24 h-10">
+                            <input type="email" class="form-input rtl:rounded-l-none ltr:rounded-r-none rtl:border-l-0 ltr:border-r-0 !w-[160px] sm:!w-[220px]" placeholder="your@email.com" required name="email">
+                            <salla-button type="submit" loader-position="center" class="rtl:rounded-r-none ltr:rounded-l-none lg:w-24 h-10">
                               <span class="btn__text">{{ trans('blocks.comments.submit') }}</span>
                             </salla-button>
                         </div>

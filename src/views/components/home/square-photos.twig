@@ -10,13 +10,7 @@
 | items[].text      | string | Visible title for the photo                                      |
 | position          | Int    | Sorting number start from zero                                   |
 #}
-{% set photos_count = items|length %}
-{% set equal_size = theme.settings.get('square_photos_equal_size', false) %}
-{% set use_featured = not equal_size and photos_count in [3, 5] %}
-{% set equal_cols = photos_count in [2, 4] ? 2 : (photos_count > 1 ? 3 : 1) %}
-{% set photos_variant = use_featured ? 'featured-' ~ photos_count : 'equal-' ~ equal_cols %}
-{% set photos_grid = 'square-photos-grid square-photos-grid--' ~ photos_variant ~ ' grid grid-flow-row gap-3 sm:gap-8' %}
-<section component-id="{{ componentId }}" data-testid="store-home-square-photos" class="s-block s-block--banners container">
+<section class="s-block s-block--banners container">
     {% if title %}
         <div class="s-block__title">
             <div class="right-side">
@@ -25,14 +19,14 @@
         </div>
     {% endif %}
 
-    <div class="{{ photos_grid }}">
+    <div class="grid {{ items|length <= 3 ? 'one-row md:grid-cols-' ~ items|length : 'md:grid-cols-3 two-row' }} grid-flow-row gap-3 sm:gap-8">
         {% for item in items %}
             <a class="banner-entry square-photos {{ item.text ? 'has-overlay with-hover' : '' }}" href="{{ item.url }}" {% if item.link_type == 'external_link' %}target="_blank"{% endif %}>
                 <div class="lazy__bg lazy bg-no-repeat" data-bg="{{ item.image.url }}"
                 style="background-size: {{ theme.settings.get('squar_photo_bg_image_size', 'contain') }};"
                 ></div>
                 {% if item.text %}
-                        <h3 class="text-with-border"><span>{{ item.text }}</span></h3> 
+                        <h3 class="text-with-border"><span>{{ (item.text is iterable ? item.text[user.language.code]|default(item.text|first) : item.text) }}</span></h3> 
                 {% endif %}
             </a>
         {% endfor %}
