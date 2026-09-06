@@ -43,7 +43,7 @@
                 {% for category in categories %}
                     <li>
                         <a class="p-2.5 block text-sm hover:text-primary {{ category.is_current ? ' is-active' : '' }}" href="{{ category.url }}">
-                            <span class="rtl:ml-auto ltr:mr-auto">{{ category.name }}</span>
+                            <span class="rtl:ml-auto ltr:mr-auto">{{ (category.name is iterable ? category.name[user.language.code]|default(category.name|first) : category.name) }}</span>
                         </a>
                     </li>
                   {% endfor %}
@@ -54,13 +54,13 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-8 gap-8">
-            <nav data-testid="store-blog-categories" aria-label="Sidebar" class="hidden lg:block lg:sticky shrink-0 top-24 col-span-2" id="filters-menu">
+            <nav aria-label="Sidebar" class="hidden lg:block lg:sticky shrink-0 top-24 col-span-2" id="filters-menu">
                 <h2 class="font-bold mb-3">{{ trans('pages.blog_categories.categories') }}</h2>
                 <ul>
                     {% for category in categories %}
                         <li {{ category.is_current ? ' class="text-primary"' : '' }}>
                             <a class="py-3 block text-sm hover:text-primary" href="{{ category.url }}">
-                                {{ category.name }}
+                                {{ (category.name is iterable ? category.name[user.language.code]|default(category.name|first) : category.name) }}
                             </a>
                         </li>
                     {% endfor %}
@@ -94,11 +94,11 @@
                                                         <a href="{{ article.author.url }}"
                                                            class=" flex items-center hover:underline">
                                                             <i class="sicon-user rtl:ml-1 ltr:mr-1"></i>
-                                                            <span class="whitespace-nowrap">{{ article.author.name }}</span>
+                                                            <span class="whitespace-nowrap">{{ (article.author.name is iterable ? article.author.name[user.language.code]|default(article.author.name|first) : article.author.name) }}</span>
                                                         </a>
                                                     </div>
                                                     <h3 class="text-sm font-bold leading-normal mb-4">
-                                                        <a href="{{ article.url }}">{{ article.title }}</a>
+                                                        <a href="{{ article.url }}">{{ (article.title is iterable ? article.title[user.language.code]|default(article.title|first) : article.title) }}</a>
                                                     </h3>
                                                 </div>
                                                 <p data-swiper-parallax="-300"  class="line-clamp-2 block-slide-anime description">{{ article.summary }}</p>
@@ -111,7 +111,7 @@
                     </salla-slider>
                 {% else %}
                     <div class="sr-only lg:not-sr-only ">
-                        <h1 class="blog-category__title font-bold text-lg mb-8">{{ page.title }}</h1>
+                        <h1 class="blog-category__title font-bold text-lg mb-8">{{ (page.title is iterable ? page.title[user.language.code]|default(page.title|first) : page.title) }}</h1>
                     </div>
                 {% endif %}
                 {% if articles|length %}
@@ -119,7 +119,7 @@
 
                     <salla-infinite-scroll class="grid md:grid-cols-2 gap-2.5 md:gap-8" next-page="{{ articles.next_page }}" autoload>
                         {% for article in articles %}
-                            <div data-testid="store-blog-article-card" class='list-block post-entry relative h-full transition-shadow duration-500 bg-white hover:shadow-default rounded-lg justify-around overflow-hidden flex flex-col'>
+                            <div class='list-block post-entry relative h-full transition-shadow duration-500 bg-white hover:shadow-default rounded-lg justify-around overflow-hidden flex flex-col'>
                                 <a href="{{ article.url }}"
                                    class='post-entry__image relative overflow-hidden hover:opacity-90 w-full h-56 bg-border-color flex items-center justify-center'>
                                     <img class="{{ article.image.url|is_placeholder?'sm:h-full w-20 object-contain opacity-60':'h-full w-full object-cover' }}"
@@ -135,12 +135,12 @@
                                         </div>
                                         <a href="{{ article.author.url }}" class="flex items-center hover:text-dark">
                                             <i class="sicon-user rtl:ml-1 ltr:mr-1"></i>
-                                            <span class="">{{ article.author.name }}</span>
+                                            <span class="">{{ (article.author.name is iterable ? article.author.name[user.language.code]|default(article.author.name|first) : article.author.name) }}</span>
                                         </a>
                                     </div>
 
                                     <h3 class="post-entry__title  text-sm font-bold text-gray-800 leading-6 mb-2.5">
-                                        <a href="{{ article.url }}">{{ article.title }}</a>
+                                        <a href="{{ article.url }}">{{ (article.title is iterable ? article.title[user.language.code]|default(article.title|first) : article.title) }}</a>
                                     </h3>
                                     <p class="text-sm text-gray-500 leading-6 mb-2.5">
                                         {{ article.summary }}
@@ -170,7 +170,7 @@
                                             <a href="{{ tag.url }}"
                                                class="py-2 px-4 rounded-large inline-flex items-center text-gray-500 hover:text-dark justify-center text-sm">
                                                 <i class="font-medium sicon-tag rtl:ml-1.5 ltr:mr-1.5"></i>
-                                                <span class="fix-align whitespace-nowrap">{{ tag.name }}</span>
+                                                <span class="fix-align whitespace-nowrap">{{ (tag.name is iterable ? tag.name[user.language.code]|default(tag.name|first) : tag.name) }}</span>
                                             </a>
                                         {% endfor %}
                                     </div>
