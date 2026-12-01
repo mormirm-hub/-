@@ -37,8 +37,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2(@babel/core@8.0.1)
       '@salla.sa/twilight':
-        specifier: ^2.14.551
-        version: 2.14.551(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack@5.108.4)
+        specifier: ^2.14.572
+        version: 2.14.572(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack@5.108.4)
       '@salla.sa/twilight-components':
         specifier: ^2.14.551
         version: 2.14.551(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(debug@4.4.3(supports-color@8.1.1))(lit@3.3.3)(supports-color@8.1.1)(webpack@5.108.4)
@@ -1102,11 +1102,17 @@ packages:
   '@salla.sa/analytics@2.14.551':
     resolution: {integrity: sha512-EhKfaSplrWAeJ4OElS/02f4Jrs9L53UD4PnQ3T0mGMKCD6YARrt0aW9KauNvH7EdEhGLBneDcKdIP6yiqAHB4Q==}
 
+  '@salla.sa/analytics@2.14.572':
+    resolution: {integrity: sha512-Aq88c0E09DXZ4WYyXQKrFwGlqXozRSvVU/Q+tg2u9poIL4V3FQIXMWpqc2/vIwe2rjuVthC9yM1S0iS0ZsNusw==}
+
   '@salla.sa/applepay@2.14.551':
     resolution: {integrity: sha512-GzZRHsYZpnwW1ySO9wak2vxqwszeAAEYYPqzEtc2z/gEV+0hDjZE0WUOKari0em9NgLanK8zv4mvt3xfhJugXA==}
 
   '@salla.sa/base@2.14.551':
     resolution: {integrity: sha512-u6PhbswmF3Oyn4kVZDGFRPAUV+4N08N7gt3ICFAFmuVWp+nQLAmrE/bk6mivK8XygjSkO55BivcG9KAEs762SQ==}
+
+  '@salla.sa/base@2.14.572':
+    resolution: {integrity: sha512-C7GPwr2YwpDlxvWh2B4bTHF3dQxYjyMXfY/WlngPFDoKvb2pkvr/yENWtiLdf18Pmki4BQ5PkBOLoXrCRS2WXQ==}
 
   '@salla.sa/twilight-components@2.14.551':
     resolution: {integrity: sha512-Tr81wxaIhMuQ7FhiE5zu44hU6rM7Ooj8wZMRHekDQCn0Tg/gCO0xuxjfxBAlEUNiQJoioZgJ/LeGZ4mGfCsgnQ==}
@@ -1116,6 +1122,11 @@ packages:
 
   '@salla.sa/twilight@2.14.551':
     resolution: {integrity: sha512-muiHUu6ZOwtYlh7+zssNv1aerRhUbJ9tfGYjmJEQoyz2dPJ5bRCeyztszk5ZMDAzO8/NrVexCv0VSc3RQlMV2A==}
+    peerDependencies:
+      webpack: ^4 || ^5
+
+  '@salla.sa/twilight@2.14.572':
+    resolution: {integrity: sha512-xRHZ7Xp93kzaNZrMShTKe8/QcCRajMK3iJkc1kmymNPQs0Kr9k4Nw3pXuFMn9y4lJ52o3vUf335fa79XMwikQQ==}
     peerDependencies:
       webpack: ^4 || ^5
 
@@ -1330,8 +1341,8 @@ packages:
     peerDependencies:
       postcss: ^8.1.0
 
-  axios@1.18.1:
-    resolution: {integrity: sha512-3nTvFlvpn9Zu/RkHUqtc7/+al4UpRW5az71ap5zccp6e8RAYEzhMTecX8Dz1wWDYrPpUoB1HAQEGEAEvUr7S9g==}
+  axios@1.20.0:
+    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
 
   babel-loader-exclude-node-modules-except@1.2.4:
     resolution: {integrity: sha512-rfoi0R9K9tORe4xfFtiqPoBzlMmX/wMxygjSSw5FYHxzoyxmVzxCzASXMTmwfh/3M4VD442TOu67xPNY7m7jEw==}
@@ -4131,14 +4142,28 @@ snapshots:
       - '@jitsu/protocols'
       - '@types/dlv'
 
+  '@salla.sa/analytics@2.14.572(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)':
+    dependencies:
+      '@jitsu/js': 1.11.0(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
+    transitivePeerDependencies:
+      - '@jitsu/protocols'
+      - '@types/dlv'
+
   '@salla.sa/applepay@2.14.551(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
-      axios: 1.18.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - debug
       - supports-color
 
   '@salla.sa/base@2.14.551':
+    dependencies:
+      '@types/applepayjs': 14.0.9
+      eventemitter2: 6.4.9
+      lodash: 4.18.1
+      store: 2.0.12
+
+  '@salla.sa/base@2.14.572':
     dependencies:
       '@types/applepayjs': 14.0.9
       eventemitter2: 6.4.9
@@ -4185,7 +4210,24 @@ snapshots:
       '@jitsu/js': 1.11.0(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
       '@salla.sa/analytics': 2.14.551(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
       '@salla.sa/base': 2.14.551
-      axios: 1.18.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      infinite-scroll: 4.0.1
+      jwt-decode: 4.0.0
+      lang.js: 1.1.14
+      webpack: 5.108.4(cssnano@7.1.9(postcss@8.5.16))(csso@5.0.5)(postcss@8.5.16)(webpack-cli@7.2.1)
+      websocket: 1.0.35(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - '@jitsu/protocols'
+      - '@types/dlv'
+      - debug
+      - supports-color
+
+  '@salla.sa/twilight@2.14.572(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack@5.108.4)':
+    dependencies:
+      '@jitsu/js': 1.11.0(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
+      '@salla.sa/analytics': 2.14.572(@jitsu/protocols@1.11.0)(@types/dlv@1.1.5)
+      '@salla.sa/base': 2.14.572
+      axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0
       lang.js: 1.1.14
@@ -4423,7 +4465,7 @@ snapshots:
       postcss: 8.5.16
       postcss-value-parser: 4.2.0
 
-  axios@1.18.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
+  axios@1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       follow-redirects: 1.16.0(debug@4.4.3(supports-color@8.1.1))
       form-data: 4.0.6
